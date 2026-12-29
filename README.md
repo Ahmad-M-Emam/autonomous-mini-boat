@@ -52,6 +52,8 @@ Validation figures at the best checkpoint, read from the run's own `results.csv`
 | Recall | **0.533** |
 | mAP@0.5 | **0.607** |
 | mAP@0.5:0.95 | **0.420** |
+![Confusion matrix](confusion_matrix.png)
+![Precision-recall curve](PR_curve.png)
 | Test set | **none reported — a 507-image test split exists in `data.yaml` but was never evaluated** |
 
 Every number above is validation, not test. The 507 test images are defined in `data.yaml` and were never scored, so the model has not been measured on data it never saw. Saying otherwise would be the first thing a careful interviewer catches.
