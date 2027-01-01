@@ -54,6 +54,9 @@ Validation figures at the best checkpoint, read from the run's own `results.csv`
 | mAP@0.5:0.95 | **0.420** |
 | Test set | **none reported — a 507-image test split exists in `data.yaml` but was never evaluated** |
 
+![Confusion matrix on the validation set](confusion_matrix.png)
+![Precision-recall curve on the validation set](PR_curve.png)
+
 Every number above is validation, not test. The 507 test images are defined in `data.yaml` and were never scored, so the model has not been measured on data it never saw. Saying otherwise would be the first thing a careful interviewer catches.
 
 Read the pair honestly: precision 0.699 with recall 0.533 means that when the boat decides it has found waste it is right about seven times in ten, and it finds about half of what is there. For a collection robot that is a defensible starting trade — a false positive sends it chasing a ripple — and the obvious next step is raising recall without giving that up.
@@ -71,6 +74,15 @@ Read the pair honestly: precision 0.699 with recall 0.533 means that when the bo
 - Hardware limits: battery life and the processing power of the Raspberry Pi.
 - No test-set evaluation was run: the 507-image test split was never scored, so every number above is validation.
 - A complete autonomous collection run, from detection through to pickup, was a design goal of the project rather than something demonstrated end to end, so do not claim a full collection test.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python detect.py --weights best.pt --source 0 --img 320
+```
+
+`--source 0` is the camera on the Pi; pass a video path instead to run on a file. Press `q` to quit. `--conf` defaults to 0.4.
 
 ## What I would do next
 
